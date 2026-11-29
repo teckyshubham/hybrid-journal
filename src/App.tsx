@@ -151,7 +151,11 @@ export default function App() {
     void track(note.id, async () => {
       const { reflectOnEntry } = await loadAI()
       const r = await reflectOnEntry(note.text, mode)
-      await saveReflection(user.uid, note.id, r.text, r.source)
+      // Don't wait for the server: Firestore shows the change instantly and syncs it
+      // when online, so reflections also appear while offline.
+      saveReflection(user.uid, note.id, r.text, r.source).catch(() =>
+        setToast({ message: 'The reflection couldn’t be saved. Please try again.' }),
+      )
     })
   }
 

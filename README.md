@@ -5,6 +5,7 @@ A private AI journaling companion for the web (Chrome). It reflects on your jour
 Both paths go through **Firebase AI Logic hybrid inference**.
 
 > New to all this? Start with **[docs/EXPLAINED.md](docs/EXPLAINED.md)**, a plain-English guide with diagrams.
+> Recording the demo? See **[docs/DEMO_VIDEO.md](docs/DEMO_VIDEO.md)**.
 > Everything we've done so far is recorded in **[PROJECT_LOG.md](PROJECT_LOG.md)**.
 
 ## How it uses Firebase AI Logic

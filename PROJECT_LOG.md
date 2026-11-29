@@ -170,3 +170,12 @@
 - 📤 **Tests:** 8/8 server checks ✅, 4/4 database rule checks ✅, parser tests ✅, a full scripted Chrome test
   (save, ⌘+Enter, two saves in a row, two reflections at once, patterns, delete + undo, mobile layout, no console errors) ✅
 - 📤 Put online ✅, pushed to GitHub ✅
+
+### 16. "Help me record the demo video"
+- 🛠️ Checked your Mac: Chrome 158 **already has Gemini Nano downloaded** (4 GB), so the video can show on-device AI ✅
+- 🐛 Found and fixed a bug while planning the offline scene: offline, *Reflect* kept showing "Reflecting…" forever
+  (it waited for the server). It now shows the answer straight away and syncs later.
+  - Tested: offline entries appear instantly ✅. Offline with no on-device AI → a clear message, not an endless spinner ✅. The full UI test still passes ✅
+- 📤 Wrote **`docs/DEMO_VIDEO.md`**: preparation checklist, how to record on a Mac (⌘⇧5), a timed script with what to
+  do and say, how to upload to YouTube, and **ready-to-paste Devpost text**.
+- 📤 Put online ✅, pushed to GitHub ✅
