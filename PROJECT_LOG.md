@@ -196,3 +196,11 @@
   - **Chance of 1st place:** can't be known. A rough guess is 3–10%, and a higher chance of placing or getting an
     honourable mention. The biggest factor now is a clear, working on-device demo video.
   - ⚠️ The deadline is **tomorrow (30 Nov 2026)**.
+
+### 19. "Suggest unique ideas so I have a 70–80% chance of winning"
+- 📤 No feature can guarantee 70–80%, but these would make the entry stand out (ranked):
+  1. 🛡 **Privacy Shield**: the device AI hides names, places and health details, then the cloud sees only the cleaned text (a device→cloud pipeline).
+  2. 🧾 **Privacy receipt**: shows exactly what text left the laptop for each AI call.
+  3. 🚦 **Auto-routing**: the device AI rates each entry's sensitivity and picks device or cloud by itself.
+  4. 📈 Mood timeline · 5. 🎙 Voice journaling (risky) · 6. 🆘 Gentle safety check · 7. ✉️ Weekly letter.
+  - Recommended: build 1+2+3 (about 6–7 hours) before the 30 Nov deadline.
