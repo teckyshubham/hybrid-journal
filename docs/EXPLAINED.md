@@ -173,11 +173,11 @@ Chrome has to **download the model** (a few GB). To check:
 
 | To submit | Status |
 |---|---|
-| Working app that uses Firebase AI Logic hybrid inference | ✅ code done, needs your Firebase keys |
-| App Check turned on (debug token is OK) | ✅ in code, needs console setup (step 6) |
-| **Public** code repository with an open-source licence | ⬜ push this folder to GitHub (MIT `LICENSE` included) |
-| Demo video, **max 3 minutes** | ⬜ record it (script below) |
-| Text description: how you used AI Logic, the features, why it's valuable | ⬜ copy from README.md |
+| Working app that uses Firebase AI Logic hybrid inference | ✅ done and live at https://hybrid-journal.web.app |
+| App Check turned on (debug token is OK) | ✅ done, enforced on AI Logic |
+| **Public** code repository with an open-source licence | ✅ https://github.com/teckyshubham/hybrid-journal (MIT) |
+| Demo video, **max 3 minutes** | ⬜ record it (see `docs/DEMO_VIDEO.md`) |
+| Text description: how you used AI Logic, the features, why it's valuable | ✅ ready to paste in `docs/DEMO_VIDEO.md` section 5 |
 | Deadline: **Nov 30, 2026** (sources say about 5 PM ET) | ⚠️ check the exact time on Devpost |
 
 ### 🎬 A simple 3-minute video script

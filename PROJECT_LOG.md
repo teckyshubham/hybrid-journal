@@ -182,3 +182,17 @@
 
 ### 17. "Give me the line-by-line script to say in the video"
 - 📤 Added a **29-line word-for-word script** with on-screen actions to `docs/DEMO_VIDEO.md` (section 6), and pushed it to GitHub ✅
+
+### 18. "What is unique about this idea? Have we done everything asked? Does it look senior-built? What are my chances of first place?"
+- 🛠️ Reviewed the app against the hackathon rules and updated the stale submission checklist in `docs/EXPLAINED.md`.
+- 📤 Answer in short:
+  - **Unique:** every AI answer is labelled with *where it ran*; a Private mode that can never reach the cloud;
+    the app picks device or cloud **by the size of the job**; it works offline. But "private notes + AI" is a
+    common idea (a similar HybridNotes example exists), so the demo has to show these points clearly.
+  - **Requirements:** everything is done except the **video** and the **Devpost submission**. On-device AI still
+    needs to be checked on your own Chrome.
+  - **Senior-engineer look:** strong in security, performance and UX polish. Gaps: tests aren't in the repo, there's no CI,
+    and `App.tsx` is one big file.
+  - **Chance of 1st place:** can't be known. A rough guess is 3–10%, and a higher chance of placing or getting an
+    honourable mention. The biggest factor now is a clear, working on-device demo video.
+  - ⚠️ The deadline is **tomorrow (30 Nov 2026)**.
