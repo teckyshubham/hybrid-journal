@@ -131,4 +131,7 @@
 ### 13. "/ide" + "Create the GitHub repo and push it" (account: teckyshubham)
 - 📤 Claude is connected to VS Code ✅
 - 🛠️ Set up git in the Hackaton folder and checked for secrets: `.env` (keys + debug token) and the debug logs are **not** uploaded ✅
-- 🛠️ Installing the GitHub command-line tool (`gh`)...
+- 🛠️ Installed the GitHub command-line tool → 📤 `gh` v2.106.0 ✅
+- 🛠️ Saved everything as the first "snapshot" (commit) on your computer ✅
+- ✅ You logged in to GitHub as teckyshubham
+- 🛠️ Created the public repo and uploaded the code → 📤 https://github.com/teckyshubham/hybrid-journal
