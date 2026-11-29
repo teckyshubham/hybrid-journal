@@ -10,11 +10,11 @@ Both paths go through **Firebase AI Logic hybrid inference**.
 ## How it uses Firebase AI Logic
 | Feature | Inference mode | Why |
 |---|---|---|
-| 🪞 Reflect on one entry | `PREFER_ON_DEVICE` (or `ONLY_ON_DEVICE` in Private mode) | Short, personal text should stay on the device |
-| ✨ Weekly insights across entries | `PREFER_IN_CLOUD` | A bigger job, so the stronger cloud model helps |
+| Reflect on one entry | `PREFER_ON_DEVICE` (or `ONLY_ON_DEVICE` in Private mode) | Short, personal text should stay on the device |
+| Find patterns across entries | `PREFER_IN_CLOUD` | A bigger job, so the stronger cloud model helps |
 | 🔒 Private mode | `ONLY_ON_DEVICE` | Guarantees nothing is sent to an AI server |
 
-Every AI answer shows a badge (🔒 *Ran on your device* or ☁️ *Ran in the cloud*), read from `response.inferenceSource`.
+Every AI answer shows a badge (*On this device* or *In the cloud*), read from `response.inferenceSource`.
 
 **Firebase products used:** AI Logic, App Check (reCAPTCHA Enterprise, debug token in dev), Authentication (anonymous), Firestore.
 

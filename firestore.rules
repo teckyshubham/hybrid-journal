@@ -1,9 +1,37 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each user can only read/write their OWN journal.
+    // Each person can only see and change their OWN journal,
+    // and only well-formed entries are accepted.
     match /users/{uid}/notes/{noteId} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+      function isOwner() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function validText() {
+        return request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 10000;
+      }
+      function validReflection() {
+        return (!('reflection' in request.resource.data)
+                  || (request.resource.data.reflection is string
+                      && request.resource.data.reflection.size() <= 4000))
+          && (!('reflectionSource' in request.resource.data)
+                  || request.resource.data.reflectionSource in ['on_device', 'in_cloud', 'unknown']);
+      }
+
+      allow read, delete: if isOwner();
+
+      // New entry, or an entry restored with "Undo"
+      allow create: if isOwner()
+        && request.resource.data.keys().hasOnly(['text', 'createdAt', 'reflection', 'reflectionSource'])
+        && request.resource.data.createdAt is timestamp
+        && validText() && validReflection();
+
+      // Only the AI reflection may be added or changed later
+      allow update: if isOwner()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reflection', 'reflectionSource'])
+        && validReflection();
     }
   }
 }

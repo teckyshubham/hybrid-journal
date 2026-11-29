@@ -1,9 +1,10 @@
-// STEP 1 — Connect to Firebase (think of it as "plugging in" the app).
+// STEP 1: Connect to Firebase ("plug in" the app).
+// The AI library is NOT loaded here. It is loaded later, on first use (see ai.ts),
+// so the page opens faster.
 import { initializeApp } from 'firebase/app'
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
-import { getAuth, signInAnonymously, onAuthStateChanged, type User } from 'firebase/auth'
+import { getAuth, onAuthStateChanged, signInAnonymously, type User } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
-import { getAI, GoogleAIBackend } from 'firebase/ai'
 
 const env = import.meta.env
 
@@ -16,11 +17,10 @@ export const firebaseApp = initializeApp({
   appId: env.VITE_FIREBASE_APP_ID,
 })
 
-// App Check = a "security guard" that proves requests come from OUR app.
-// Firebase AI Logic requires it. While developing locally we use a debug token
-// (the hackathon rules allow debug tokens in submissions).
+// App Check is the "security guard": it proves requests come from this app.
+// Firebase AI Logic requires it. During local development we use a debug token.
 if (env.DEV) {
-  ;(self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
+  ;(self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
     env.VITE_APPCHECK_DEBUG_TOKEN || true
 }
 initializeAppCheck(firebaseApp, {
@@ -30,13 +30,22 @@ initializeAppCheck(firebaseApp, {
 
 export const auth = getAuth(firebaseApp)
 export const db = getFirestore(firebaseApp)
-export const ai = getAI(firebaseApp, { backend: new GoogleAIBackend() })
 
-/** Signs the user in anonymously (no email/password needed) and reports the user. */
-export function watchUser(cb: (user: User | null) => void) {
-  const unsub = onAuthStateChanged(auth, (u) => {
-    if (u) cb(u)
-    else signInAnonymously(auth).catch((e) => console.error('Sign-in failed', e))
-  })
-  return unsub
+// Only one anonymous sign-in may run at a time. Without this guard, React's
+// development double-mount could create two anonymous accounts.
+let signingIn: Promise<unknown> | null = null
+
+/** Keeps the visitor signed in anonymously and reports the user (or an error). */
+export function watchUser(onUser: (user: User) => void, onError: (e: unknown) => void) {
+  return onAuthStateChanged(
+    auth,
+    (user) => {
+      if (user) return onUser(user)
+      signingIn ??= signInAnonymously(auth).catch((e) => {
+        signingIn = null
+        onError(e)
+      })
+    },
+    onError,
+  )
 }

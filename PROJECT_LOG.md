@@ -148,3 +148,25 @@
     and reduced animation for people who turn motion off.
   - **Phone layout:** checked at mobile width, with the writing area first and the panels below.
 - 📤 Checked with screenshots (desktop + mobile) ✅, build ✅, lint ✅, put online ✅, pushed to GitHub ✅
+
+### 15. "Make the UI simpler and very easy to use, like a top FAANG designer. Make sure the code is optimised and the logic is correct."
+- 🛠️ **Simpler screen:** one centred column. The AI mode switch (Private / Hybrid / Cloud) sits in the top bar,
+  then the writing box, then your entries. The side panels are gone. Each entry has two actions: *Reflect* and a delete icon.
+- 🛠️ **Logic bugs found in review and fixed:**
+  | # | Problem | Fix |
+  |---|---|---|
+  | 1 | Two reflections at once → the first one's loading state was cut short | Tracks each job separately |
+  | 2 | Saving two entries quickly → the second Save click was **silently ignored** | Saving never blocks now |
+  | 3 | If login or the database failed → "loading" forever | Shows a clear message |
+  | 4 | React's double start could create **two** anonymous accounts | Only one sign-in can run at a time |
+  | 5 | A new entry showed no time until the server replied | Shows the local time straight away |
+  | 6 | The reflection reader broke if the AI used markdown (`**Summary:**`) | Strips markdown first (tested) |
+  | 7 | A new AI model object was created on every click | Each model is built once and reused |
+  | 8 | The AI library loaded before the page appeared | Loads in the background (separate 35 KB file) |
+  | 9 | The database accepted any data (huge text, extra fields, edits) | Strict rules: own data only, text ≤ 10,000 characters, only the reflection can change later |
+  | 10 | Raw technical error messages | Friendly one-line messages |
+  | 11 | Delete used the browser's blocking pop-up | Deletes straight away with an **Undo** button |
+  | 12 | The patterns label said "last 1 entries" after a delete | Remembers the count it read, with correct grammar |
+- 📤 **Tests:** 8/8 server checks ✅, 4/4 database rule checks ✅, parser tests ✅, a full scripted Chrome test
+  (save, ⌘+Enter, two saves in a row, two reflections at once, patterns, delete + undo, mobile layout, no console errors) ✅
+- 📤 Put online ✅, pushed to GitHub ✅

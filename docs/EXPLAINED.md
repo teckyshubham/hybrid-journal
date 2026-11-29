@@ -31,9 +31,9 @@ but you have to phone them and they hear what you say.
 **📓 Hybrid Journal**, a diary that has an AI friend.
 
 1. You write how your day went.
-2. You press **🪞 Reflect with AI**. The AI gives you a 1-line summary, your mood, some tags, and one
+2. You press **Reflect**. The AI gives you a 1-line summary, your mood, some tags, and one
    kind question to think about. This normally runs **on your device**, because a diary is private.
-3. You press **✨ Weekly insights**. The AI reads your last 7 entries and spots patterns.
+3. You press **Find patterns**. The AI reads your last 7 entries and spots patterns.
    This is a bigger job, so it goes to the **cloud**.
 4. Every answer shows a badge telling you **where the AI ran**: 🔒 *on your device* or ☁️ *in the cloud*.
 5. There's a **🔒 Private mode** switch that keeps all AI work on your device.
@@ -182,9 +182,9 @@ Chrome has to **download the model** (a few GB). To check:
 
 ### 🎬 A simple 3-minute video script
 1. **(0:00–0:20) The problem:** "Journals are private, so people don't want their diary sent to a server."
-2. **(0:20–1:20) Demo:** write an entry → *Reflect with AI* → point at the **🔒 Ran on your device** badge.
+2. **(0:20–1:20) Demo:** write an entry → *Reflect with AI* → point at the **On this device** badge.
    Turn off Wi-Fi → it still works.
-3. **(1:20–2:10) Hybrid:** turn Wi-Fi on → *Weekly insights* → **☁️ Ran in the cloud** badge. Explain:
+3. **(1:20–2:10) Hybrid:** turn Wi-Fi on → *Find patterns* → **In the cloud** badge. Explain:
    "Small private jobs run on the device, big jobs go to the cloud, and it's the same code with Firebase AI Logic."
 4. **(2:10–2:40) Private mode:** switch to 🔒 Private and explain that nothing ever leaves the device.
 5. **(2:40–3:00) Tech:** "Firebase AI Logic hybrid inference, App Check, Auth and Firestore."
