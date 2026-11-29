@@ -1,0 +1,134 @@
+# 📒 Project Log: chat history + everything we did
+
+> One place to look back at what was asked, what was done, and what came out.
+> **Newest entries go at the bottom.** Each entry has: 🗣️ what you asked → 🛠️ what was done → 📤 output.
+
+---
+
+## Session 1 (29 Nov 2026)
+
+### 1. "hi"
+- 🛠️ Greeted, waited for a task.
+
+### 2. "in the personal project directory create a project called 'Hackaton'"
+- 🛠️ Created the folder `/Users/apple/Desktop/Personal Project/Hackaton`.
+- 📤 Empty folder created.
+
+### 3. Shared the hackathon link (firebasehybridaihackathon.devpost.com)
+- 🛠️ Tried to read the Devpost page. Devpost **blocked automated access** (HTTP 403), so we
+  used a web search instead.
+- 📤 What we learned (from search; **double-check on Devpost**):
+  - Name: **#BuildHybridAI 2026**, "Build AI apps that run on-device and in the cloud with Firebase AI Logic."
+  - Must use **Firebase AI Logic hybrid inference**, with all AI going through Firebase AI Logic.
+  - **App Check required** (debug tokens are allowed).
+  - Also encouraged: other Firebase products (Auth, Firestore, Remote Config, App Check).
+  - Platforms: Web/Chrome and Android (Gemini Nano), iOS (Apple Foundation Models).
+  - Submit: working demo, **public repo with an open-source licence**, **video up to 3 minutes**, description.
+  - Judging: how well hybrid inference is used.
+  - Deadline: **30 Nov 2026** (sources differ on the time: 5 PM ET or 2 PM PT). ⚠️ Confirm on Devpost.
+  - Sources: [Devpost](https://firebasehybridaihackathon.devpost.com/),
+    [buildhybridai-2026 overview](https://github.com/moruku36/buildhybridai-2026),
+    [HybridNotes example](https://github.com/KLe518314/hybridnotes),
+    [StartupGrantsIndia](https://www.startupgrantsindia.com/firebase-buildhybridai-2026)
+
+### 4. "I want to create the project for this"
+- 🛠️ Asked two questions. Your answers:
+  - Platform → **Web (Chrome)**
+  - Idea → **Private journal / notes AI**
+
+### 5. "Explain in very layman language from scratch, use diagrams, and create a file that stores all the output and chat history"
+- 🛠️ Built the app:
+  - Set up a Vite + React + TypeScript project and installed `firebase` (v13.4.0)
+  - `src/firebase.ts`: Firebase setup, App Check (reCAPTCHA Enterprise, debug token in dev), anonymous Auth, Firestore, AI
+  - `src/ai.ts`: **hybrid AI** with 3 modes (Private = `ONLY_ON_DEVICE`, Hybrid = `PREFER_ON_DEVICE`, Cloud = `PREFER_IN_CLOUD`)
+  - `src/notes.ts`: save, load and delete entries in Firestore
+  - `src/App.tsx` + `src/index.css`: the journal screen, with 🔒/☁️ badges showing where the AI ran
+  - `firestore.rules`: each user can only read their own entries
+  - `.env.example`, `LICENSE` (MIT), `README.md`
+- 🛠️ Wrote **`docs/EXPLAINED.md`**, the plain-English guide with diagrams.
+- 🛠️ Created **this file** (`PROJECT_LOG.md`).
+- 📤 `npm run build` → ✅ **builds successfully** (one harmless warning about bundle size).
+- ⚠️ **Not tested live yet**: that needs your own Firebase project keys (setup checklist in `docs/EXPLAINED.md`, section 6).
+
+---
+
+## ✅ To-do list (what's left)
+- [ ] Create the Firebase project and fill in `.env` (guide section 6)
+- [ ] Run `npm run dev`, try it in Chrome, and check that the 🔒 badge appears
+- [ ] Push to a **public GitHub repo**
+- [ ] (Optional) Deploy with Firebase Hosting for a demo link
+- [ ] Record the ≤3-minute video (script in guide section 7)
+- [ ] Submit on Devpost **before the 30 Nov deadline**
+
+---
+
+<!-- Add new entries below this line in the same format -->
+
+### 6. Pasted a `_GRECAPTCHA=...` value
+- 🛠️ Checked it: this is a **browser cookie** (a small file the browser keeps), **not** the reCAPTCHA site key the app needs. It was **not** saved anywhere.
+- 📤 The thing we need is the **site key**: about 40 characters, usually starting with `6L`, found in
+  Google Cloud console → Security → reCAPTCHA → your key. It goes in `.env` as `VITE_RECAPTCHA_ENTERPRISE_SITE_KEY=`.
+
+### 7. "Use my cookie to enter in the context and build it for me"
+- 🛠️ Explained that the cookie **can't** log Claude into your Google account. It only belongs to the reCAPTCHA
+  robot check. Using someone's cookies to get into an account is also unsafe.
+- 📤 The safe way instead: install the **Firebase command-line tool** and log in yourself with `! firebase login`.
+  Claude can then create the project, the web app, Firestore and the hosting setup for you by running commands.
+
+### 8. "Do this for me"
+- 🛠️ Installed the Firebase command-line tool → 📤 `firebase-tools` **v15.37.0** ✅
+- ⏳ Waiting for you to log in with `! firebase login` (it opens your browser, so only you can do this part).
+
+### 9. Logged in to Firebase
+- 🛠️ You did the browser login and shared the code, and Claude finished the login → 📤 ✅ logged in.
+- 🛠️ Created the Google Cloud project **`hybrid-journal-51346`** ("Hybrid Journal") → ✅
+- 🛠️ Tried to turn it into a Firebase project → ❌ **"The caller does not have permission"**
+- 💡 Why: this Google account has **never opened the Firebase console**, so it hasn't accepted the
+  Firebase Terms of Service yet. Firebase won't let the command-line tool continue until you do.
+- ⏳ Fix: open the console once, accept the terms, and add Firebase to `hybrid-journal-51346`.
+
+### 10. "done": you created the Firebase project in the console
+- 📤 The project is **`hybrid-journal`** (the earlier `hybrid-journal-51346` isn't used and can be deleted later).
+- 🛠️ Everything Claude set up by running commands:
+  | Step | Result |
+  |---|---|
+  | Registered the web app "Hybrid Journal Web" | ✅ |
+  | Wrote the Firebase settings into `.env` | ✅ |
+  | Switched on 7 Google services (Firestore, AI Logic, Gemini API, Auth, App Check, reCAPTCHA, Hosting) | ✅ |
+  | Created the Firestore database (location `nam5`, USA) | ✅ |
+  | Uploaded the lock (`firestore.rules`) | ✅ |
+  | Created the reCAPTCHA Enterprise site key and put it in `.env` | ✅ |
+  | Connected App Check to that key | ✅ |
+  | Created and registered an App Check **debug token** (stored only in `.env`, so no copy-paste is needed) | ✅ |
+  | Put the app online | ✅ **https://hybrid-journal.web.app** |
+  | Turn on Anonymous sign-in | ❌ Firebase needs you to click "Get started" in the console first |
+  | Turn on AI Logic | ⏳ you click "Get started" in the console (this creates its Gemini key) |
+- New files: `firebase.json` (hosting + rules settings), `.firebaserc` (which project to use).
+
+### 11. "done": you switched on Login and AI Logic in the console
+- 🛠️ Claude turned on **Anonymous sign-in** (now allowed, since you clicked Get started) ✅
+- 🛠️ Ran a full test (`e2e` script). First result: the cloud AI failed.
+  - `gemini-2.5-flash` → ❌ "no longer available to new users"
+  - `gemini-3.8-flash` → ❌ "503 deadline expired" (Google's server too slow or busy)
+  - Tested 4 models side by side: only **`gemini-flash-lite-latest`** answered, in about 2 seconds ✅
+- 🛠️ Switched the app to `gemini-flash-lite-latest` (in `.env`, `.env.example` and `src/ai.ts`), rebuilt, and put it online again.
+- 📤 **Final test: 6 of 6 passed**
+  1. App Check token ✅ 2. Anonymous login ✅ 3. Save entry ✅ 4. Lock blocks others ✅
+  5. Cloud AI reply ✅ "Hybrid Journal AI is working" 6. AI refuses strangers ✅
+
+### 12. "Connect Claude to IDE" + "What is the issue, how can I fix it?"
+- 📤 Issue explained: Google's server was slow for one AI model, and the fix was to switch models (done, nothing for you to do).
+- 📤 IDE: open the Hackaton folder in VS Code → install the "Claude Code" extension → type `/ide` in Claude.
+
+## ✅ Updated to-do list
+- [x] Firebase project, settings, database, lock, App Check, login, AI
+- [x] App online: https://hybrid-journal.web.app
+- [ ] Try it yourself in Chrome (`npm run dev` → http://localhost:5173)
+- [ ] Push the code to a **public GitHub repo**
+- [ ] Record the ≤3-minute video (script in `docs/EXPLAINED.md` section 7)
+- [ ] Submit on Devpost **before the 30 Nov deadline**
+
+### 13. "/ide" + "Create the GitHub repo and push it" (account: teckyshubham)
+- 📤 Claude is connected to VS Code ✅
+- 🛠️ Set up git in the Hackaton folder and checked for secrets: `.env` (keys + debug token) and the debug logs are **not** uploaded ✅
+- 🛠️ Installing the GitHub command-line tool (`gh`)...
