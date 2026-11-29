@@ -223,3 +223,8 @@
     into a one-page report to show your therapist or doctor.
   - Why it's useful: people forget how their weeks went, and tracker apps with forms get abandoned.
   - Build time: about 4–5 hours, reusing the current app.
+
+### 22. "Give more Gen Z-centric ideas"
+- 📤 Ideas: 1. **"Before You Send"**, a texting-anxiety tone checker and rewriter · 2. **"Feelings Wrapped"**, a weekly shareable mood card
+  · 3. **"Rant Room"**, vent privately, get advice later · 4. **"Burnout Radar"** for students · 5. **"Group Chat TL;DR"**.
+- Recommended: **Before You Send** (most useful day to day, clear hybrid reason), with Feelings Wrapped as a bonus.
