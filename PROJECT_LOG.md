@@ -214,3 +214,12 @@
     The labels are swapped back on your screen only.
   - **Fail-safe:** if the device AI isn't available, nothing is sent to the cloud.
   - **Honest limit:** the Shield protects the text from the *AI*. Entries themselves are still stored in your private Firestore, locked by rules.
+
+### 21. "Give me a more realistic and actually useful idea"
+- 📤 Recommended: **"Write freely, get a health tracker + a summary to share with your doctor or therapist."**
+  - You write normally. The device AI pulls out mood, sleep, energy and stress triggers (private, offline).
+  - A 2-week mood chart is drawn from that data.
+  - **"Prepare for my appointment"**: the cloud turns the *short device-made summaries* (not your raw diary)
+    into a one-page report to show your therapist or doctor.
+  - Why it's useful: people forget how their weeks went, and tracker apps with forms get abandoned.
+  - Build time: about 4–5 hours, reusing the current app.
