@@ -204,3 +204,13 @@
   3. 🚦 **Auto-routing**: the device AI rates each entry's sensitivity and picks device or cloud by itself.
   4. 📈 Mood timeline · 5. 🎙 Voice journaling (risky) · 6. 🆘 Gentle safety check · 7. ✉️ Weekly letter.
   - Recommended: build 1+2+3 (about 6–7 hours) before the 30 Nov deadline.
+
+### 20. "Explain the Privacy Shield in layman language: what it is, how it runs locally, how it works with the cloud"
+- 📤 Explained, with diagrams:
+  - **What:** before any text goes to the cloud AI, the device AI (Gemini Nano) swaps private details for labels
+    like [PERSON] and [HEALTH]. The cloud AI sees only the cleaned text.
+  - **Locally:** a Firebase AI Logic model in `ONLY_ON_DEVICE` mode does the hiding, plus a simple code check for emails and phone numbers.
+  - **With the cloud:** a second Firebase AI Logic call in `PREFER_IN_CLOUD` mode gets only the cleaned text, protected by App Check.
+    The labels are swapped back on your screen only.
+  - **Fail-safe:** if the device AI isn't available, nothing is sent to the cloud.
+  - **Honest limit:** the Shield protects the text from the *AI*. Entries themselves are still stored in your private Firestore, locked by rules.
