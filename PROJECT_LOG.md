@@ -135,3 +135,16 @@
 - 🛠️ Saved everything as the first "snapshot" (commit) on your computer ✅
 - ✅ You logged in to GitHub as teckyshubham
 - 🛠️ Created the public repo and uploaded the code → 📤 https://github.com/teckyshubham/hybrid-journal
+
+### 14. "Make the UI light-themed, like a great designer made it, not AI-looking. Then push."
+- 🛠️ Redesigned the whole screen, in the style of a well-made paper notebook:
+  - **Colours:** warm paper background, dark green-black "ink", one quiet green accent. Light theme only.
+  - **Fonts:** *Newsreader* (an elegant serif, like a printed book) for your writing, *Geist* (a clean sans) for buttons and labels.
+  - **No emoji:** replaced them with thin line icons drawn to match the text (`src/icons.tsx`).
+  - **Layout:** writing area on the left; on the right, the AI mode switch (Private / Hybrid / Cloud), "This week" insights, and "How it works".
+  - **Reflections** are now laid out neatly: a summary, a mood "pill", tag pills, and the reflection question in italics.
+  - **Small details:** today's date above the writing area, a word count, ⌘+Enter to save, a writing area that grows as you type,
+    loading placeholders, a friendly empty state, a confirm step before delete, an online/offline dot, keyboard focus rings,
+    and reduced animation for people who turn motion off.
+  - **Phone layout:** checked at mobile width, with the writing area first and the panels below.
+- 📤 Checked with screenshots (desktop + mobile) ✅, build ✅, lint ✅, put online ✅, pushed to GitHub ✅
