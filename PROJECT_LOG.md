@@ -179,3 +179,6 @@
 - 📤 Wrote **`docs/DEMO_VIDEO.md`**: preparation checklist, how to record on a Mac (⌘⇧5), a timed script with what to
   do and say, how to upload to YouTube, and **ready-to-paste Devpost text**.
 - 📤 Put online ✅, pushed to GitHub ✅
+
+### 17. "Give me the line-by-line script to say in the video"
+- 📤 Added a **29-line word-for-word script** with on-screen actions to `docs/DEMO_VIDEO.md` (section 6), and pushed it to GitHub ✅

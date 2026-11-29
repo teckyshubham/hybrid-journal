@@ -105,3 +105,79 @@ friendly fallbacks when on-device AI isn't available, and keeping the UI respons
 On-device embeddings for private search across entries, and an Android version with Gemini Nano.
 
 **Links:** App: https://hybrid-journal.web.app · Code: https://github.com/teckyshubham/hybrid-journal
+
+---
+
+## 6. Word-for-word script (read this while recording)
+
+> **[ ]** = what to do on screen. Plain lines = what to say. About 2 min 45 s at a calm pace.
+
+### Scene 1: The problem (0:00–0:20)
+**[ App open, with two earlier entries visible ]**
+1. "Hi, I'm Shubham, and this is **Hybrid Journal**."
+2. "A journal is the most private thing we write."
+3. "But most AI apps send every word you type to a server."
+4. "Hybrid Journal is different. Its AI runs **on your own device** whenever it can, and uses the cloud only when it really needs to."
+
+### Scene 2: Private, on-device (0:20–1:00)
+**[ Click **Private** at the top ]**
+5. "Let me switch to Private mode. In this mode the AI never leaves my laptop."
+
+**[ Paste tonight's entry into the box ]**
+6. "I'll write tonight's entry. I couldn't sleep because of a presentation tomorrow."
+
+**[ Click **Save**, then **Reflect** ]**
+7. "Now I click Reflect."
+8. "This is Gemini Nano, the AI model built right into Chrome, running locally."
+
+**[ Reflection appears. Move the mouse over each part ]**
+9. "It gives me a one-line summary,"
+10. "my mood, a few tags,"
+11. "and a gentle question to help me reflect."
+
+**[ Point at "On this device" ]**
+12. "And this label confirms it ran **on this device**. Nothing was sent anywhere."
+
+### Scene 3: Offline (1:00–1:30)
+**[ Open the Wi-Fi menu in the top bar and turn Wi-Fi **off** ]**
+13. "Now I'll turn off my Wi-Fi completely."
+
+**[ Click **Reflect again** ]**
+14. "And reflect again…"
+15. "It still works. No internet, and the AI still runs, on device."
+
+**[ Turn Wi-Fi back **on** ]**
+16. "That's the power of hybrid AI: it works anywhere."
+
+### Scene 4: Cloud for bigger jobs (1:30–2:05)
+**[ Click **Hybrid** at the top ]**
+17. "Some jobs are bigger. So I'll switch to Hybrid mode."
+18. "In Hybrid, the app tries the device first and falls back to the cloud if it needs to."
+
+**[ Click **Find patterns** ]**
+19. "Find patterns reads my recent entries together and looks for themes."
+
+**[ Patterns appear. Point at "In the cloud" ]**
+20. "This is a bigger task, so it ran **in the cloud**, using Gemini through Firebase AI Logic."
+21. "It noticed that exercise helps me focus, and that stress at work is a pattern, and it gave me one small suggestion."
+
+### Scene 5: How it's built (2:05–2:40)
+**[ Switch to VS Code, showing `src/ai.ts`, scrolled to the `INFERENCE` block ]**
+22. "Here's how it works."
+23. "It's built on **Firebase AI Logic hybrid inference**."
+24. "There's one model with three modes: only on device, prefer on device, or prefer the cloud."
+25. "Firebase tells us where each answer actually ran, and that drives the label you saw."
+
+**[ Scroll slowly or open `firestore.rules` ]**
+26. "It's secured with **App Check**, uses **anonymous sign-in**, and saves entries in **Firestore**,"
+27. "with security rules so only *you* can ever read your journal."
+
+### Scene 6: Close (2:40–2:55)
+**[ Switch back to the app ]**
+28. "Hybrid Journal: private where it matters, and powerful when you need it."
+29. "Thanks for watching!"
+
+### Tips while reading
+- If Scene 2 shows **"In the cloud"** instead, on-device AI isn't ready yet. Fix it (section 1a) and re-record that scene.
+- Line 21 depends on what the AI actually says. Read out **one real line** from the patterns on your screen instead.
+- Pause for a second after each click. It's fine if the AI takes 2–3 seconds; just say "and…" while waiting.
