@@ -9,6 +9,7 @@ Gemini Nano in Chrome on device, Gemini in the cloud, one API.
 
 [**Live demo**](https://hybrid-journal.web.app) · [How it works](#how-it-works) · [Run locally](#getting-started) · [Plain-English guide](docs/EXPLAINED.md)
 
+[![CI](https://github.com/teckyshubham/hybrid-journal/actions/workflows/ci.yml/badge.svg)](https://github.com/teckyshubham/hybrid-journal/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Firebase](https://img.shields.io/badge/Firebase-AI%20Logic-ffca28)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -154,6 +155,8 @@ A step-by-step walkthrough lives in [docs/EXPLAINED.md](docs/EXPLAINED.md#-setup
 | `npm run test:rules` | Firestore security-rules tests against the local emulators |
 | `npm run emulators` | Start the Auth + Firestore emulators |
 | `npm run deploy` | Build, then deploy Hosting and Firestore rules |
+
+CI runs type-checking, linting, unit tests, rules tests and a production build on every push and pull request.
 
 ## Project structure
 
