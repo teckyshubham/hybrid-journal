@@ -7,7 +7,7 @@
 Built for [#BuildHybridAI 2026](https://firebasehybridaihackathon.devpost.com/) with **Firebase AI Logic hybrid inference**:
 Gemini Nano in Chrome on device, Gemini in the cloud, one API.
 
-[**Live demo**](https://hybrid-journal.web.app) · [How it works](#how-it-works) · [Run locally](#getting-started) · [Plain-English guide](docs/EXPLAINED.md)
+[**Live demo**](https://hybrid-journal.web.app) · [**Demo video**](https://youtu.be/icfw1RuN_sI) · [How it works](#how-it-works) · [Run locally](#getting-started) · [Plain-English guide](docs/EXPLAINED.md)
 
 [![CI](https://github.com/teckyshubham/hybrid-journal/actions/workflows/ci.yml/badge.svg)](https://github.com/teckyshubham/hybrid-journal/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)

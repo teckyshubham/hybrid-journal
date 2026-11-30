@@ -261,3 +261,22 @@
 - 📤 **Tests:** rules 10/10 locally ✅, 11/11 against the live database ✅, browser test of editing 10/10 ✅
   (save, ⌘ Enter, Esc, empty text blocked, survives reload, delete + Undo keeps the edit, phone layout, no console errors)
 - 📤 Live app updated ✅ https://hybrid-journal.web.app · pushed to GitHub ✅
+
+### 26. "Edit my screen recording into the final video" + "Add my own voice"
+- 🛠️ Cut the 13½-minute recording down to the key moments. Sped up typing (4×) and the first on-device model load (15×), both labelled on screen.
+  Added captions, a title screen and an end screen with links.
+- 🛠️ The recording had **no sound** (the microphone was off), so you recorded a voice-over separately.
+  Cleaned it (noise reduction, even volume), removed retakes and slips, and placed each line on its scene.
+- 📤 **`~/Desktop/Hybrid-Journal-Demo-FINAL-voice.mp4`**: 2:37, 1080p, your voice. Next: upload to YouTube, then submit on Devpost.
+- 📤 Uploaded to YouTube: https://youtu.be/icfw1RuN_sI. ⚠️ At last check it was still set to **Private**; switch it to Public or Unlisted so judges can watch.
+
+### 27. Devpost submission form
+- 📤 Wrote ready-to-paste answers for every field: elevator pitch, "About the project", built-with tags, demo URL,
+  how the project meets the technology requirement, testing instructions (including how to enable Gemini Nano), and the licence URL.
+- 🛠️ Checked: repo is public ✅, GitHub detects the MIT licence ✅, live app loads ✅.
+- 📤 Added the demo video link to the README and `docs/DEMO_VIDEO.md`.
+
+### 28. "Analyse the AWS MSP AI Hackathon: can we participate?"
+- 📤 It's only open to employees of companies in the **AWS Partner Network** (sign up with the company's work email). Not open to individuals.
+  It needs AWS AI services (e.g. Bedrock or AgentCore) and an IT-services theme, so Hybrid Journal can't be reused. Deadline: 11 Dec 2026, 12:00 PM PT.
+- ⏳ Next step: ask whether your employer is an AWS Partner, then check the official Devpost rules.

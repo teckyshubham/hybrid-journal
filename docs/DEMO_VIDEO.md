@@ -104,7 +104,7 @@ friendly fallbacks when on-device AI isn't available, and keeping the UI respons
 **What's next**
 On-device embeddings for private search across entries, and an Android version with Gemini Nano.
 
-**Links:** App: https://hybrid-journal.web.app · Code: https://github.com/teckyshubham/hybrid-journal
+**Links:** App: https://hybrid-journal.web.app · Code: https://github.com/teckyshubham/hybrid-journal · Video: https://youtu.be/icfw1RuN_sI
 
 ---
 
