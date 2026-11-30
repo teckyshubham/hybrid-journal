@@ -228,3 +228,14 @@
 - 📤 Ideas: 1. **"Before You Send"**, a texting-anxiety tone checker and rewriter · 2. **"Feelings Wrapped"**, a weekly shareable mood card
   · 3. **"Rant Room"**, vent privately, get advice later · 4. **"Burnout Radar"** for students · 5. **"Group Chat TL;DR"**.
 - Recommended: **Before You Send** (most useful day to day, clear hybrid reason), with Feelings Wrapped as a bonus.
+
+### 23. "Tell me more ideas that can be used in real time"
+- 📤 Real-time ideas, where the device AI answers instantly as you type or speak and the cloud does the heavier work:
+  1. **Live Margin**: the journal tags mood and themes *as you type*, on the device (fits the current app, about 1–2 hours)
+  2. **Live Tone Check**: a real-time version of "Before You Send"
+  3. **Lecture Buddy**: live class captions, with device notes every 30 seconds and a cloud study guide at the end
+  4. **Private Translator Chat**: a live Firestore chat, translated on the device
+  5. **Speak Coach**: live practice for talks and interviews
+  6. **Scam Radar**: checks pasted messages instantly
+  7. **Live Room TL;DR**: a shared room that sums up the chat as it goes
+- Recommended because the deadline is today: **Live Margin**, as an add-on to the existing app.
