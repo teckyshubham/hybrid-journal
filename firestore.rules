@@ -20,18 +20,26 @@ service cloud.firestore {
                   || request.resource.data.reflectionSource in ['on_device', 'in_cloud', 'unknown']);
       }
 
+      function validEditedAt() {
+        return !('editedAt' in request.resource.data) || request.resource.data.editedAt is timestamp;
+      }
+
       allow read, delete: if isOwner();
 
       // New entry, or an entry restored with "Undo"
       allow create: if isOwner()
-        && request.resource.data.keys().hasOnly(['text', 'createdAt', 'reflection', 'reflectionSource'])
+        && request.resource.data.keys().hasOnly(['text', 'createdAt', 'editedAt', 'reflection', 'reflectionSource'])
         && request.resource.data.createdAt is timestamp
-        && validText() && validReflection();
+        && validText() && validEditedAt() && validReflection();
 
-      // Only the AI reflection may be added or changed later
+      // Later changes: the AI reflection, or an edit of the text.
+      // An edit must stamp editedAt with the server time; createdAt can never change.
       allow update: if isOwner()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reflection', 'reflectionSource'])
-        && validReflection();
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['text', 'editedAt', 'reflection', 'reflectionSource'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['text', 'editedAt'])
+             || request.resource.data.editedAt == request.time)
+        && validText() && validReflection();
     }
   }
 }

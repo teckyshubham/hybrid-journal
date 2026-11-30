@@ -85,9 +85,11 @@ h2 { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); letter-s
 
 .btn-icon {
   display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 50%;
-  background: none; color: var(--muted); opacity: 0; transition: opacity .15s, background .15s, color .15s;
+  background: none; color: var(--muted); opacity: .55; transition: opacity .15s, background .15s, color .15s;
 }
-.btn-icon:hover { background: #fbeeea; color: #8f3a2e; }
+.btn-icon:hover:not(:disabled) { background: #f3f1ec; color: var(--ink); }
+.btn-icon.is-danger:hover { background: #fbeeea; color: #8f3a2e; }
+.btn-icon:disabled { cursor: default; opacity: .25 !important; }
 .entry:hover .btn-icon, .btn-icon:focus-visible { opacity: 1; }
 @media (hover: none) { .btn-icon { opacity: 1; } }
 
@@ -99,6 +101,18 @@ h2 { margin: 0; font-size: 13px; font-weight: 500; color: var(--muted); letter-s
 .entry:last-child { border-bottom: 0; }
 .entry-text { margin: 6px 0 0; font: 17.5px/1.7 var(--serif); white-space: pre-wrap; overflow-wrap: anywhere; }
 .entry-actions { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.entry-tools { display: flex; gap: 2px; }
+.edited { font-style: italic; }
+
+/* ---------- Editing an entry ---------- */
+.edit { margin-top: 8px; padding: 12px 14px 10px; border: 1px solid #d9d4c9; border-radius: 12px; background: var(--surface); }
+.edit textarea {
+  display: block; width: 100%; min-height: 80px; padding: 0; border: 0; outline: 0; resize: none; background: none;
+  font: 17.5px/1.7 var(--serif); color: var(--ink);
+}
+.edit-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.edit-buttons { display: flex; align-items: center; gap: 8px; }
+.edit-buttons .btn-quiet { margin: 0; }
 .empty { margin: 40px 0; color: var(--muted); text-align: center; }
 
 /* ---------- Reflection ---------- */

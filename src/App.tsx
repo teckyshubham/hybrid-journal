@@ -1,10 +1,10 @@
 // STEP 4: The screen. One column, one primary action, nothing extra.
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import type { User } from 'firebase/auth'
 import { watchUser } from './firebase'
 import { MODES, parseReflection, type Mode } from './modes'
-import { addNote, deleteNote, MAX_NOTE_LENGTH, restoreNote, saveReflection, watchNotes, type Note } from './notes'
-import { CloudIcon, DeviceIcon, LockIcon, SparkIcon, TrashIcon } from './icons'
+import { addNote, deleteNote, editNote, MAX_NOTE_LENGTH, restoreNote, saveReflection, watchNotes, type Note } from './notes'
+import { CloudIcon, DeviceIcon, LockIcon, PencilIcon, SparkIcon, TrashIcon } from './icons'
 import type { AIResult } from './ai'
 
 // The AI library is large, so it is downloaded only when needed (or while the page is idle).
@@ -23,6 +23,15 @@ function readMode(): Mode {
   }
   return 'hybrid'
 }
+
+/** Lets a writing area grow with its text instead of scrolling. */
+function grow(el: HTMLTextAreaElement | null) {
+  if (!el) return
+  el.style.height = 'auto'
+  el.style.height = `${el.scrollHeight}px`
+}
+
+const isSubmitKey = (e: KeyboardEvent) => e.key === 'Enter' && (e.metaKey || e.ctrlKey)
 
 interface Toast {
   message: string
@@ -68,6 +77,7 @@ export default function App() {
   const [user, setUser] = useState<User | null>(null)
   const [notes, setNotes] = useState<Note[] | null>(null)
   const [draft, setDraft] = useState('')
+  const [editing, setEditing] = useState<{ id: string; text: string } | null>(null)
   const [mode, setMode] = useState<Mode>(readMode)
   const [busy, setBusy] = useState<ReadonlySet<string>>(new Set())
   const [patterns, setPatterns] = useState<(AIResult & { count: number }) | null>(null)
@@ -97,13 +107,7 @@ export default function App() {
     }
   }, [mode])
 
-  // Let the writing area grow with the text.
-  useEffect(() => {
-    const el = editor.current
-    if (!el) return
-    el.style.height = 'auto'
-    el.style.height = `${el.scrollHeight}px`
-  }, [draft])
+  useEffect(() => grow(editor.current), [draft])
 
   // Hide the toast after a few seconds.
   useEffect(() => {
@@ -156,6 +160,23 @@ export default function App() {
       saveReflection(user.uid, note.id, r.text, r.source).catch(() =>
         setToast({ message: 'The reflection couldn’t be saved. Please try again.' }),
       )
+    })
+  }
+
+  function startEdit(note: Note) {
+    setEditing({ id: note.id, text: note.text })
+  }
+
+  function saveEdit(note: Note) {
+    if (!user || !editing) return
+    const next = editing.text.trim()
+    if (!next) return
+    setEditing(null)
+    if (next === note.text) return
+    // Like saving, this doesn't wait for the server: the change shows at once and syncs later.
+    editNote(user.uid, note.id, next).catch(() => {
+      setEditing({ id: note.id, text: next }) // reopen with the words, so nothing is lost
+      setToast({ message: 'Your changes weren’t saved. Please try again.' })
     })
   }
 
@@ -224,7 +245,7 @@ export default function App() {
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
+              if (isSubmitKey(e)) {
                 e.preventDefault()
                 save()
               }
@@ -269,22 +290,78 @@ export default function App() {
           {list.map((n) => {
             const date = n.createdAt?.toDate()
             const working = busy.has(n.id)
+            const draftEdit = editing?.id === n.id ? editing.text : null
             return (
               <li key={n.id} className="entry">
                 <time className="date" dateTime={date?.toISOString()}>
                   {date ? `${dayFmt.format(date)} · ${timeFmt.format(date)}` : ''}
+                  {n.editedAt && <span className="edited"> · Edited</span>}
                 </time>
-                <p className="entry-text">{n.text}</p>
-                {n.reflection && !working && <Reflection text={n.reflection} source={n.reflectionSource} />}
-                {working && <div className="reflection is-loading" aria-label="Reflecting" />}
-                <div className="entry-actions">
-                  <button className="btn-quiet" onClick={() => reflect(n)} disabled={working}>
-                    {working ? 'Reflecting…' : n.reflection ? 'Reflect again' : 'Reflect'}
-                  </button>
-                  <button className="btn-icon" onClick={() => remove(n)} aria-label="Delete entry" title="Delete">
-                    <TrashIcon />
-                  </button>
-                </div>
+
+                {draftEdit !== null ? (
+                  <form
+                    className="edit"
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      saveEdit(n)
+                    }}
+                  >
+                    <textarea
+                      ref={grow}
+                      aria-label="Edit entry"
+                      autoFocus
+                      maxLength={MAX_NOTE_LENGTH}
+                      value={draftEdit}
+                      onFocus={(e) => e.currentTarget.setSelectionRange(draftEdit.length, draftEdit.length)}
+                      onChange={(e) => {
+                        grow(e.currentTarget)
+                        setEditing({ id: n.id, text: e.target.value })
+                      }}
+                      onKeyDown={(e) => {
+                        if (isSubmitKey(e)) {
+                          e.preventDefault()
+                          saveEdit(n)
+                        } else if (e.key === 'Escape') {
+                          setEditing(null)
+                        }
+                      }}
+                    />
+                    <div className="edit-foot">
+                      <span className="hint">
+                        {n.reflection ? 'Saving clears the old reflection' : '⌘ Enter to save · Esc to cancel'}
+                      </span>
+                      <div className="edit-buttons">
+                        <button type="button" className="btn-quiet" onClick={() => setEditing(null)}>Cancel</button>
+                        <button type="submit" className="btn-primary" disabled={!draftEdit.trim()}>Save</button>
+                      </div>
+                    </div>
+                  </form>
+                ) : (
+                  <>
+                    <p className="entry-text">{n.text}</p>
+                    {n.reflection && !working && <Reflection text={n.reflection} source={n.reflectionSource} />}
+                    {working && <div className="reflection is-loading" aria-label="Reflecting" />}
+                    <div className="entry-actions">
+                      <button className="btn-quiet" onClick={() => reflect(n)} disabled={working}>
+                        {working ? 'Reflecting…' : n.reflection ? 'Reflect again' : 'Reflect'}
+                      </button>
+                      <div className="entry-tools">
+                        <button
+                          className="btn-icon"
+                          onClick={() => startEdit(n)}
+                          disabled={working}
+                          aria-label="Edit entry"
+                          title="Edit"
+                        >
+                          <PencilIcon />
+                        </button>
+                        <button className="btn-icon is-danger" onClick={() => remove(n)} aria-label="Delete entry" title="Delete">
+                          <TrashIcon />
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
               </li>
             )
           })}
