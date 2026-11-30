@@ -3,8 +3,8 @@
 // so the page opens faster.
 import { initializeApp } from 'firebase/app'
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check'
-import { getAuth, onAuthStateChanged, signInAnonymously, type User } from 'firebase/auth'
-import { getFirestore } from 'firebase/firestore'
+import { connectAuthEmulator, getAuth, onAuthStateChanged, signInAnonymously, type User } from 'firebase/auth'
+import { connectFirestoreEmulator, getFirestore } from 'firebase/firestore'
 
 const env = import.meta.env
 
@@ -30,6 +30,12 @@ initializeAppCheck(firebaseApp, {
 
 export const auth = getAuth(firebaseApp)
 export const db = getFirestore(firebaseApp)
+
+// Local development against the Firebase Emulator Suite (`npm run emulators`).
+if (env.DEV && env.VITE_USE_EMULATORS === 'true') {
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
+  connectFirestoreEmulator(db, '127.0.0.1', 8080)
+}
 
 // Only one anonymous sign-in may run at a time. Without this guard, React's
 // development double-mount could create two anonymous accounts.
