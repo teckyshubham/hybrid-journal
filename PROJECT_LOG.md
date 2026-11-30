@@ -239,3 +239,25 @@
   6. **Scam Radar**: checks pasted messages instantly
   7. **Live Room TL;DR**: a shared room that sums up the chat as it goes
 - Recommended because the deadline is today: **Live Margin**, as an add-on to the existing app.
+
+### 24. "Give me the detailed script to show and record the video"
+- 🛠️ Checked the current app (button labels, `src/ai.ts` lines 15–18 and 46) so every click in the script matches the real screen.
+- 📤 Wrote **`docs/DEMO_SCRIPT.md`**: a shot-by-shot script with **SHOW / DO / SAY** for 6 scenes (about 2 min 50 s),
+  a 9-step setup checklist, fixes for problems while recording, and how to join the clips in iMovie.
+  - New in this version: Scene 4 shows Hybrid mode doing **both** jobs, a small reflection **on device** and Find patterns **in the cloud**.
+
+### 25. "I don't see an edit icon on my posts. Also make the README high quality, like a senior FAANG developer wrote it"
+- 🛠️ **Edit button added:** a pencil icon next to delete on every entry, now visible without hovering.
+  Clicking it edits the entry in place, with **Save / Cancel** (⌘ Enter / Esc). Edited entries show "· *Edited*".
+  Saving clears the old AI reflection, because it described the old words.
+- 🛠️ **Database lock updated** (`firestore.rules`): the text can now be edited, but every edit must carry the server's
+  own time, `createdAt` can never change, and the existing size and owner checks still apply. Deployed ✅
+- 🛠️ **Senior-level project setup:**
+  - New **README** with screenshots, diagrams, a security section, scripts, project structure and engineering notes
+  - **Tests in the repo:** 6 unit tests (`npm test`) + 10 security-rules tests on a local copy of the database (`npm run test:rules`)
+  - **CI** (`.github/workflows/ci.yml`): GitHub runs type-checking, lint, all tests and a build on every push
+  - **Local emulator mode** (`npm run emulators` + `VITE_USE_EMULATORS=true`), so development never touches real data
+  - `package.json` gets a proper name, version, description, licence and scripts
+- 📤 **Tests:** rules 10/10 locally ✅, 11/11 against the live database ✅, browser test of editing 10/10 ✅
+  (save, ⌘ Enter, Esc, empty text blocked, survives reload, delete + Undo keeps the edit, phone layout, no console errors)
+- 📤 Live app updated ✅ https://hybrid-journal.web.app · pushed to GitHub ✅
